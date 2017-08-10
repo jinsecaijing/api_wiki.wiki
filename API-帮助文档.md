@@ -46,3 +46,36 @@ access_key=67086e25c42a89fecfc3d724881c52f6&date=1502280920&last_id=32840&secret
 	}
 ]
 ```
+
+
+
+
+## PHP Demo
+```
+<?php
+	$accessKey = 'your access key';
+	$secretKey = 'your secret key';
+	
+	$httpParams = array(
+		'access_key' => $accessKey,
+		'date' => time()
+	);
+	
+	$signParams = array_merge($httpParams, array('secret_key' => $secretKey));
+	
+	ksort($signParams);
+	$signString = http_build_query($signParams);
+
+	$httpParams['sign'] = strtolower(md5($signString));
+	
+	$url = 'http://api.jinse.com/topic/list?'.http_build_query($httpParams);
+	$ch = curl_init();
+	curl_setopt($ch, CURLOPT_URL, $url);
+	
+	$curlRes = curl_exec($ch);
+	curl_close($ch);
+	
+	$json = json_decode($curlRes, true);
+	
+	var_dump($json);
+```
