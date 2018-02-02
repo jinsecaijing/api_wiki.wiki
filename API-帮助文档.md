@@ -58,7 +58,7 @@ access_key=67086e25c42a89fecfc3d724881c52f6&date=1502280920&last_id=32840&secret
 
 > * 默认值：id=0&flag=down，获取最新的 {limit} 条快讯记录
 > * 使用: id=100&flag=down, 获取小于id 100 的 {limit} 条快讯记录，适用于获取历史快讯
-> * 使用: id=200&flag=up, 获取大于id 200 的 {limit} 条快讯记录，适用于获取最新快讯
+> * 使用: id=200&flag=up, 获取大于id 200 的 {limit} 条快讯记录，适用于获取最新快讯（注意，依然会返回小于id为200的数据）
 
 
 返回参数：
