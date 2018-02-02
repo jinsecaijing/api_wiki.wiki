@@ -24,7 +24,7 @@ access_key=67086e25c42a89fecfc3d724881c52f6&date=1502280920&last_id=32840&secret
 ## API 列表
 
 #### 文章列表
-请求地址：GET `http://api.jinse.com/topic/list`
+请求地址：GET `https://api.jinse.com/topic/list`
 
 请求参数：
 > last_id : （可选）获取从last_id之后的文章列表
@@ -48,7 +48,61 @@ access_key=67086e25c42a89fecfc3d724881c52f6&date=1502280920&last_id=32840&secret
 ```
 
 
+### 快讯列表 （无需签名验证）
+请求地址：GET `https://api.jinse.com/live/list`
 
+请求参数：
+> limit : （可选）获取的条数限制，取值（1-200），默认 20
+> id : （可选）从第几条快讯ID进行查询，默认 0
+> flag : （可选）结合id，是向上（大于）查询还是向下（小于）查询，取值 up、down，默认down
+
+> * 默认值：id=0&flag=down，获取最新的 {limit} 条快讯记录
+> * 使用: id=100&flag=down, 获取小于id 100 的 {limit} 条快讯记录，适用于获取历史快讯
+> * 使用: id=200&flag=up, 获取大于id 200 的 {limit} 条快讯记录，适用于获取最新快讯
+
+
+返回参数：
+```
+{
+    news: 20, // 新的快讯数量
+    count: 20, // 总的快讯数量
+    top_id: 64, // 结果中最新的快讯id
+    bottom_id: 45, // 结果中最后的快讯id
+    list: [
+        {
+            date: "2017-11-25", // 快讯按天汇总的日期
+            lives: [
+                {
+                    id: 64,  // 快讯id
+                    content: "快讯内容",
+                    link_name: "",  // 链接名称
+                    link: "",  // 链接地址
+                    grade: 4,  // 星级 （5、4、3、2、1、0）
+                    highlight_color: "", // 是否标红； red 标红
+                    images: [ // 图片地址，分别对应原图地址、缩略图地址和图片大小
+                        {
+                            url: "http://domain.com/14195.png",
+                            thumbnail: "http://domain.com/14195_live.png",
+                            height: 100,
+                            width: 100
+                        },
+                        {
+                            url: "http://domain.com/14195.png",
+                            thumbnail: "http://domain.com/14195_live.png",
+                            height: 100,
+                            width: 100
+                        }
+                    ],
+                    created_at: 1511614848, // 快讯时间
+                    up_counts: 0, // 看涨数量
+                    down_counts: 0, // 看跌数量
+                    zan_status: null // *忽略
+                }
+            ]
+        }
+    ]
+}
+```
 
 ## PHP Demo
 ```
