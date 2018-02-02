@@ -52,9 +52,9 @@ access_key=67086e25c42a89fecfc3d724881c52f6&date=1502280920&last_id=32840&secret
 请求地址：GET `https://api.jinse.com/live/list`
 
 请求参数：
-> limit : （可选）获取的条数限制，取值（1-200），默认 20
-> id : （可选）从第几条快讯ID进行查询，默认 0
-> flag : （可选）结合id，是向上（大于）查询还是向下（小于）查询，取值 up、down，默认down
+>limit : （可选）获取的条数限制，取值（1-200），默认 20
+>id : （可选）从第几条快讯ID进行查询，默认 0
+>flag : （可选）结合id，是向上（大于）查询还是向下（小于）查询，取值 up、down，默认down
 
 > * 默认值：id=0&flag=down，获取最新的 {limit} 条快讯记录
 > * 使用: id=100&flag=down, 获取小于id 100 的 {limit} 条快讯记录，适用于获取历史快讯
