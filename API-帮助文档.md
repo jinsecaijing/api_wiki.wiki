@@ -50,6 +50,14 @@ access_key=67086e25c42a89fecfc3d724881c52f6&date=1502280920&last_id=32840&secret
 
 ### 快讯列表 （无需签名验证）
 请求地址：GET `https://api.jinse.com/live/list`
+```
+# 国际站地址
+美国站：http://www.cointime.com/api/live/list
+韩国站：http://kr.cointime.com/api/live/list
+日本站：http://jp.cointime.com/api/live/list
+俄罗斯：http://ru.cointime.com/api/live/list
+新加坡：http://asia.cointime.com/api/live/list
+```
 
 请求参数：
 > * limit : （可选）获取的条数限制，取值（1-200），默认 20
