@@ -1,4 +1,4 @@
-Welcome to the api_wiki wiki!
+## 如何获取金色财经内容API ？
 
 
 1、发邮件至  yanhong@jinse.com   1个工作日回复key
